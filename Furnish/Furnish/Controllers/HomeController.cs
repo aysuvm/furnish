@@ -1,32 +1,35 @@
-using System.Diagnostics;
-using Furnish.Models;
+
+
+using Furnish.Data;
+using Furnish.Web.ViewModel;
 using Microsoft.AspNetCore.Mvc;
+using System;
+using System.Diagnostics;
 
 namespace Furnish.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
+        private readonly AppDbContext _context;
+        public HomeController(AppDbContext context)
         {
-            _logger = logger;
+            _context = context;
         }
 
         public IActionResult Index()
         {
-            return View();
+
+            var HomeVM = new HomeVM
+            {
+                Categories = _context.Categories.ToList(),
+                Products = _context.Products.ToList(),
+                Sliders = _context.Sliders.ToList(),
+            };
+
+            return View(HomeVM);
         }
 
-        public IActionResult Privacy()
-        {
-            return View();
-        }
 
-        [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-        public IActionResult Error()
-        {
-            return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
-        }
+
     }
 }

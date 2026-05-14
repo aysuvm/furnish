@@ -1,0 +1,31 @@
+﻿@model List<Slider>
+<div class="container">
+	<table>
+
+		<thead>
+		<th>ID</th>
+		<th>Percent</th>
+		<th>Info</th>
+		<th>Image</th>
+		
+		<th>Description</th>
+		<th>Price</th>
+		</thead>
+		<tbody>
+			@foreach (var slider in Model)
+			{
+				<tr>
+					<td>@slider.ID</td>
+					<td>@slider.Percent</td>
+					<td>@slider.Info</td>
+					<td>@slider.Image</td>
+					<td>@slider.Description</td>
+					<td>@slider.Price</td>
+					
+				</tr>
+			}
+		</tbody>
+	</table>
+	<a asp-area="adminpanel" asp-controller="dashboard" asp-action="index">Go Back</a>
+
+</div>

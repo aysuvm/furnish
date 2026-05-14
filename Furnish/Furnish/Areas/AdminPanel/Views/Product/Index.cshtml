@@ -1,0 +1,31 @@
+﻿@model List<Product>
+<div class="container">
+	<table>
+
+		<thead>
+		<th>Id</th>
+		<th>Name</th>
+		<th>Price</th>
+		<th>DiscountPrice</th>
+		<th>ImageUrl</th>
+		<th>CategoryId</th>
+		<th>Category</th>
+		</thead>
+		<tbody>
+			@foreach (var product in Model)
+			{
+				<tr>
+					<td>@product.ID</td>
+					<td>@product.Name</td>
+					<td>@product.Price</td>
+					<td>@product.DiscountPrice</td>
+					<td>@product.ImageUrl</td>
+					<td>@product.CategoryId</td>
+					<td>@product.Category</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+	<a class="btn btn-success" asp-area="adminpanel" asp-controller="dashboard" asp-action="index">Go Back</a>
+
+</div>
