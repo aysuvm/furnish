@@ -1,0 +1,58 @@
+﻿@model List<Category>
+
+<div class="container">
+
+    <a asp-area="AdminPanel"
+       asp-controller="Category"
+       asp-action="Create"
+       class="btn btn-success mb-3">
+        Create
+    </a>
+
+    <table class="table table-bordered">
+
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var category in Model)
+            {
+                <tr>
+                    <td>@category.ID</td>
+                    <td>@category.Name</td>
+
+                    <td>
+                        <a asp-area="AdminPanel"
+                           asp-controller="Category"
+                           asp-action="Update"
+                           asp-route-id="@category.ID"
+                           class="btn btn-warning">
+                            Update
+                        </a>
+                        <a 
+                           asp-action="Delete"
+                           asp-route-id="@category.ID"
+                           class="btn btn-warning">
+                            Delete
+                        </a>
+                    </td>
+                    
+                </tr>
+            }
+        </tbody>
+
+    </table>
+
+    <a asp-area="AdminPanel"
+       asp-controller="Dashboard"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Go Back
+    </a>
+
+</div>
